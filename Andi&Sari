@@ -1,0 +1,50 @@
+
+## Instalasi
+
+1. Clone/download proyek ini
+2. Letakkan semua file di server web
+3. Buka `index.html` di browser
+4. Untuk hosting, upload semua file ke hosting web
+
+## Penggunaan
+
+1. **Membuka Undangan**: Klik tombol "Buka Undangan"
+2. **Fullscreen**: Klik tombol expand di kiri bawah
+3. **Music**: Klik tombol musik di kanan bawah
+4. **Navigasi**: Scroll untuk melihat semua bagian
+
+## Kustomisasi
+
+### Mengubah Data Pernikahan
+Edit file `index.html` untuk mengubah:
+- Nama mempelai
+- Tanggal pernikahan
+- Lokasi acara
+- Detail lainnya
+
+### Mengubah Musik
+Ganti file `assets/music/wedding-song.mp3` dengan musik pilihan Anda
+
+### Mengubah Gambar
+Ganti gambar di folder `assets/images/` dengan foto-foto Anda
+
+### Warna Theme
+Edit variabel CSS di `css/style.css` bagian `:root`
+
+## Browser Support
+- Chrome 60+
+- Firefox 55+
+- Safari 12+
+- Edge 79+
+
+## Teknologi yang Digunakan
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- GSAP 3
+- AOS (Animate On Scroll)
+- Leaflet.js (Maps)
+- Font Awesome 6
+
+## Lisensi
+Proyek ini dapat digunakan secara bebas untuk keperluan pribadi.

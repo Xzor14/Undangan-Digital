@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#d4af37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Undangan Pernikahan - Andi & Sari</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- Preload Background Images -->
+
+</head>
+<body class="fullscreen-mode">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-ring">
+                <div class="loading-ring-circle"></div>
+                <div class="loading-ring-circle"></div>
+                <div class="loading-ring-circle"></div>
+            </div>
+            <div class="loading-text">Memuat Undangan...</div>
+            <div class="loading-progress-container">
+                <div class="loading-progress-bar">
+                    <div class="loading-progress" id="loadingProgress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flower Decorations -->
+    <div class="flower-decorations" id="flowerDecorations"></div>
+
+    <!-- Fullscreen Toggle -->
+    <button class="fullscreen-toggle" id="fullscreenToggle" title="Toggle Fullscreen">
+        <i class="fas fa-expand" id="fullscreenIcon"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent" style="display: none;">
+        <!-- Cover Section -->
+        <section class="cover-section" id="cover">
+<div class="cover-background" style="background-image: url('assets/images/background-cover.jpg')"></div>
+            <div class="cover-overlay"></div>
+            <div class="pattern-overlay"></div>
+            <div class="cover-content">
+                <div class="cover-text">
+                    <div class="welcome-text" data-aos="fade-down" data-aos-delay="300">
+                        <h4 class="cover-subtitle">Atas Doa Restu untuk Kebahagiaan Kami</h4>
+                        <h4 class="cover-subtitle">Terima Kasih atas Kehadiran dan Doanya</h4>
+                    </div>
+                    
+                    <div class="cover-heart-divider" data-aos="zoom-in" data-aos-delay="500">
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    
+                    <h1 class="cover-title" data-aos="zoom-in" data-aos-delay="700">Andi & Sari</h1>
+                    <h2 class="cover-tagline" data-aos="fade-up" data-aos-delay="900">We're Getting Married</h2>
+                    
+                    <div class="cover-date" data-aos="fade-up" data-aos-delay="1100">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>Sabtu, 15 Juni 2024</span>
+                    </div>
+                    
+                    <div class="button-container" data-aos="zoom-in" data-aos-delay="1300">
+                        <button class="open-invitation-btn" id="openInvitationBtn">
+                            <span class="btn-text">Buka Undangan</span>
+                            <span class="btn-icon">
+                                <i class="fas fa-heart"></i>
+                            </span>
+                        </button>
+                    </div>
+                    
+                    <div class="cover-instruction" data-aos="fade-up" data-aos-delay="1500">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Scroll untuk melanjutkan</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Floating Elements -->
+            <div class="floating-elements" id="floatingElements"></div>
+            
+            <!-- Music Player -->
+            <button class="music-player" id="musicPlayer">
+                <i class="fas fa-play" id="musicIcon"></i>
+                <audio id="backgroundMusic" loop preload="auto">
+                    <source src="assets/music/song1.mp3" type="audio/mpeg">
+                    <source src="assets/music/wedding-song.ogg" type="audio/ogg">
+                </audio>
+            </button>
+        </section>
+
+        <!-- Couple Section -->
+        <section class="couple-section" id="couple">
+            <div class="section-background couple-bg" <div class="pattern-overlay" style="background-image: url('assets/images/background-couple.jpg')"></div>
+           
+            <div class="pattern-overlay"></div>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title">Mempelai</h2>
+                    <p class="section-subtitle">
+                        Dengan penuh rasa syukur dan bahagia, kami mengundang Anda untuk menyaksikan pernikahan kami
+                    </p>
+                </div>
+                
+                <div class="couple-container">
+                    <div class="couple-card" data-aos="fade-right" data-aos-delay="300">
+                        <div class="couple-img">
+                            <div class="img-frame">
+                                <img src="images/groom.jpg" 
+                                     alt="Mempelai Pria"
+                                     onerror="this.src='assets/images/groom.jpg'">
+                            </div>
+                            <div class="couple-decoration">
+                                <i class="fas fa-ring"></i>
+                            </div>
+                        </div>
+                        <div class="couple-info">
+                            <h3 class="couple-name">Andi Wijaya</h3>
+                            <div class="couple-parents">
+                                <i class="fas fa-users"></i>
+                                <span>Putra pertama dari Bapak Budi & Ibu Siti</span>
+                            </div>
+                            <p class="couple-desc">Insinyur yang penuh tanggung jawab, penyayang keluarga, dan memiliki hati yang lembut.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="couple-divider" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="heart-connector">
+                            <i class="fas fa-heart"></i>
+                            <div class="connector-line"></div>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="divider-text">Dipersatukan dalam Cinta</div>
+                    </div>
+                    
+                    <div class="couple-card" data-aos="fade-left" data-aos-delay="300">
+                        <div class="couple-img">
+                            <div class="img-frame">
+                                <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-4.0.3&auto=format&fit=crop&w=772&q=80" 
+                                     alt="Mempelai Wanita"
+                                     onerror="this.src='assets/images/bride.jpg'">
+                            </div>
+                            <div class="couple-decoration">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="couple-info">
+                            <h3 class="couple-name">Sari Lestari</h3>
+                            <div class="couple-parents">
+                                <i class="fas fa-users"></i>
+                                <span>Putri kedua dari Bapak Agus & Ibu Rini</span>
+                            </div>
+                            <p class="couple-desc">Dokter gigi yang cantik, penyayang, dan selalu membawa kehangatan dalam setiap senyumannya.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="couple-quote" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Cinta sejati adalah ketika dua jiwa bertemu dan saling melengkapi, membangun kehidupan yang penuh kebahagiaan dan keberkahan."</p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hajat Section -->
+        <section class="hajat-section" id="hajat">
+            <div class="section-background hajat-bg" style="background-image: url('assets/images/background-haja.jpg')">></div>
+            <div class="pattern-overlay"></div>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title">Mengangkat Hajat</h2>
+                    <p class="section-subtitle">
+                        Kedua mempelai beserta keluarga besar bermaksud mengangkat hajat pernikahan
+                    </p>
+                </div>
+                
+                <div class="hajat-content" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="hajat-icon" data-aos="zoom-in" data-aos-delay="400">
+                        <i class="fas fa-hands-praying"></i>
+                    </div>
+                    <div class="hajat-text" data-aos="fade-up" data-aos-delay="500">
+                        <p>Dengan segala kerendahan hati dan rasa syukur kehadirat Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:</p>
+                        
+                        <div class="couple-highlight" data-aos="zoom-in" data-aos-delay="600">
+                            <h3><span class="groom-name">ANDI WIJAYA</span> <i class="fas fa-heart"></i> <span class="bride-name">SARI LESTARI</span></h3>
+                        </div>
+                        
+                        <p>Kami berharap doa restu dari Bapak/Ibu/Saudara/i sekalian agar pernikahan ini diberkahi dan dilimpahkan kebahagiaan. Kehadiran serta doa Bapak/Ibu/Saudara/i merupakan kehormatan yang luar biasa bagi kami.</p>
+                    </div>
+                    
+                    <div class="prayer-request" data-aos="fade-up" data-aos-delay="700">
+                        <i class="fas fa-star-and-crescent"></i>
+                        <p>Mohon doanya agar pernikahan kami menjadi <strong>Sakinah, Mawaddah, Warahmah</strong></p>
+                        <i class="fas fa-star-and-crescent"></i>
+                    </div>
+                </div>
+                
+                <div class="hajat-timeline" data-aos="fade-up" data-aos-delay="800">
+                    <div class="timeline-item" data-aos="fade-right" data-aos-delay="900">
+                        <div class="timeline-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Pertemuan Pertama</h4>
+                            <p>Januari 2020 - Pertemuan di acara keluarga yang membawa takdir</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-left" data-aos-delay="1000">
+                        <div class="timeline-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Lamaran</h4>
+                            <p>Desember 2022 - Ikatan janji suci dihadapan keluarga</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-right" data-aos-delay="1100">
+                        <div class="timeline-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Akad Nikah</h4>
+                            <p>15 Juni 2024 - Penyatuan dua hati dalam ikatan suci</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Undang Section -->
+        <section class="undang-section" id="undang">
+            <div class="section-background undang-bg"style="background-image: url('assets/images/background-undang.jpg')">></div>
+            <div class="pattern-overlay"></div>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title">Turut Mengundang</h2>
+                    <p class="section-subtitle">
+                        Dengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami
+                    </p>
+                </div>
+                
+                <div class="undang-container">
+                    <div class="undang-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-header">
+                            <div class="undang-icon">
+                                <i class="fas fa-mosque"></i>
+                            </div>
+                            <div class="card-ribbon">Akad Nikah</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="undang-title">Akad Nikah</h3>
+                            <div class="event-details">
+                                <div class="detail-item">
+                                    <i class="far fa-calendar"></i>
+                                    <div>
+                                        <strong>Tanggal</strong>
+                                        <p>Sabtu, 15 Juni 2024</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="far fa-clock"></i>
+                                    <div>
+                                        <strong>Waktu</strong>
+                                        <p>08.00 - 10.00 WIB</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <strong>Lokasi</strong>
+                                        <p>Masjid Al-Ikhlas</p>
+                                        <small>Jl. Merdeka No. 123, Jakarta</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dress-code">
+                                <i class="fas fa-tshirt"></i>
+                                <span>Dress Code: Formal / Batik</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="undang-card featured" data-aos="fade-up" data-aos-delay="400">
+                        <div class="card-header">
+                            <div class="undang-icon">
+                                <i class="fas fa-glass-cheers"></i>
+                            </div>
+                            <div class="card-ribbon highlight">Resepsi Utama</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="undang-title">Resepsi Pernikahan</h3>
+                            <div class="event-details">
+                                <div class="detail-item">
+                                    <i class="far fa-calendar"></i>
+                                    <div>
+                                        <strong>Tanggal</strong>
+                                        <p>Sabtu, 15 Juni 2024</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="far fa-clock"></i>
+                                    <div>
+                                        <strong>Waktu</strong>
+                                        <p>11.00 - 14.00 WIB</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <strong>Lokasi</strong>
+                                        <p>Grand Ballroom Hotel Maju</p>
+                                        <small>Jl. Sudirman No. 456, Jakarta</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="event-features">
+                                <div class="feature">
+                                    <i class="fas fa-utensils"></i>
+                                    <span>Santapan Prasmanan</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-music"></i>
+                                    <span>Live Music</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Photo Booth</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="undang-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="card-header">
+                            <div class="undang-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="card-ribbon">Syukuran</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="undang-title">Syukuran Keluarga</h3>
+                            <div class="event-details">
+                                <div class="detail-item">
+                                    <i class="far fa-calendar"></i>
+                                    <div>
+                                        <strong>Tanggal</strong>
+                                        <p>Minggu, 16 Juni 2024</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="far fa-clock"></i>
+                                    <div>
+                                        <strong>Waktu</strong>
+                                        <p>10.00 - 13.00 WIB</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <strong>Lokasi</strong>
+                                        <p>Rumah Mempelai Wanita</p>
+                                        <small>Jl. Melati No. 789, Jakarta</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dress-code">
+                                <i class="fas fa-tshirt"></i>
+                                <span>Dress Code: Casual Rapi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rsvp-section" data-aos="fade-up" data-aos-delay="600">
+                    <h3 class="rsvp-title">Konfirmasi Kehadiran</h3>
+                    <p class="rsvp-subtitle">Mohon konfirmasi kehadiran Anda sebelum tanggal 10 Juni 2024</p>
+                    <div class="rsvp-options">
+                        <button class="rsvp-btn attend" data-aos="zoom-in" data-aos-delay="700">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Hadir</span>
+                        </button>
+                        <button class="rsvp-btn regret" data-aos="zoom-in" data-aos-delay="800">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Berhalangan</span>
+                        </button>
+                    </div>
+                    <p class="rsvp-note"><i class="fas fa-info-circle"></i> Konfirmasi melalui WhatsApp: 0812-3456-7890</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section" id="map-section">
+            <div class="section-background map-bg"></div>
+            <div class="pattern-overlay"></div>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title">Denah Lokasi</h2>
+                    <p class="section-subtitle">
+                        Berikut adalah lokasi tepat untuk acara akad nikah dan resepsi pernikahan kami
+                    </p>
+                </div>
+                
+                <div class="map-container" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="map-tabs">
+                        <button class="map-tab active" data-location="akad">
+                            <i class="fas fa-mosque"></i>
+                            <span>Akad Nikah</span>
+                        </button>
+                        <button class="map-tab" data-location="resepsi">
+                            <i class="fas fa-glass-cheers"></i>
+                            <span>Resepsi</span>
+                        </button>
+                    </div>
+                    <div id="map"></div>
+                    <div class="map-instructions">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Klik pada marker untuk melihat detail lokasi</p>
+                    </div>
+                </div>
+                
+                <div class="map-info">
+                    <div class="info-item" data-aos="fade-right" data-aos-delay="400">
+                        <div class="info-icon">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Lokasi Akad Nikah</h4>
+                            <p class="info-address">Masjid Al-Ikhlas, Jl. Merdeka No. 123, Jakarta</p>
+                            <div class="info-details">
+                                <div class="detail">
+                                    <i class="fas fa-car"></i>
+                                    <span>Parkir tersedia untuk 200 mobil</span>
+                                </div>
+                                <div class="detail">
+                                    <i class="fas fa-wheelchair"></i>
+                                    <span>Akses difabel tersedia</span>
+                                </div>
+                            </div>
+                            <a href="https://maps.google.com/?q=Masjid+Al-Ikhlas+Jakarta" 
+                               target="_blank" 
+                               class="direction-btn">
+                                <i class="fas fa-directions"></i>
+                                <span>Petunjuk Arah</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" data-aos="fade-up" data-aos-delay="500">
+                        <div class="info-icon">
+                            <i class="fas fa-hotel"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Lokasi Resepsi</h4>
+                            <p class="info-address">Grand Ballroom Hotel Maju, Jl. Sudirman No. 456, Jakarta</p>
+                            <div class="info-details">
+                                <div class="detail">
+                                    <i class="fas fa-car"></i>
+                                    <span>Valet parking tersedia</span>
+                                </div>
+                                <div class="detail">
+                                    <i class="fas fa-wifi"></i>
+                                    <span>Free WiFi untuk tamu</span>
+                                </div>
+                                <div class="detail">
+                                    <i class="fas fa-snowflake"></i>
+                                    <span>Ruangan ber-AC</span>
+                                </div>
+                            </div>
+                            <a href="https://maps.google.com/?q=Hotel+Maju+Jakarta" 
+                               target="_blank" 
+                               class="direction-btn">
+                                <i class="fas fa-directions"></i>
+                                <span>Petunjuk Arah</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" data-aos="fade-left" data-aos-delay="600">
+                        <div class="info-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Informasi Penting</h4>
+                            <div class="important-info">
+                                <div class="info-tip">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <strong>Datang Tepat Waktu</strong>
+                                        <p>Acara akan dimulai sesuai jadwal</p>
+                                    </div>
+                                </div>
+                                <div class="info-tip">
+                                    <i class="fas fa-gift"></i>
+                                    <div>
+                                        <strong>Amplop Digital</strong>
+                                        <p>Transfer ke BCA 123-456-7890 a/n Andi Wijaya</p>
+                                    </div>
+                                </div>
+                                <div class="info-tip">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <div>
+                                        <strong>Kontak Panitia</strong>
+                                        <p>Budi (0812-3456-7890) / Siti (0813-4567-8901)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="transportation-info" data-aos="fade-up" data-aos-delay="700">
+                    <h3><i class="fas fa-bus"></i> Transportasi Umum</h3>
+                    <div class="transport-options">
+                        <div class="transport-option">
+                            <i class="fas fa-train"></i>
+                            <span>Stasiun Sudirman: 500m</span>
+                        </div>
+                        <div class="transport-option">
+                            <i class="fas fa-bus"></i>
+                            <span>Halte Busway: 200m</span>
+                        </div>
+                        <div class="transport-option">
+                            <i class="fas fa-taxi"></i>
+                            <span>Taxi/Grab tersedia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div class="section-background footer-bg"></div>
+        <div class="pattern-overlay" style="background-image: url('assets/images/pattern-overlay.png')"></div>
+            <div class="container">
+                <div class="footer-header" data-aos="zoom-in">
+                    <h2 class="footer-title">Andi & Sari</h2>
+                    <div class="footer-subtitle">
+                        <i class="fas fa-heart"></i>
+                        <span>Bersatu Dalam Cinta dan Restu Keluarga</span>
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                
+                <div class="footer-message" data-aos="fade-up" data-aos-delay="200">
+                    <p class="footer-text">
+                        Terima kasih atas doa dan restu yang telah Bapak/Ibu/Saudara/i berikan. 
+                        Kehadiran Anda merupakan kebahagiaan tersendiri bagi kami dalam memulai lembaran baru kehidupan.
+                    </p>
+                </div>
+                
+                <!-- Countdown Section -->
+                <div class="countdown-container" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="countdown-title">Menuju Hari Bahagia</h3>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="days">00</div>
+                            <div class="countdown-label">Hari</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="hours">00</div>
+                            <div class="countdown-label">Jam</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="minutes">00</div>
+                            <div class="countdown-label">Menit</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="seconds">00</div>
+                            <div class="countdown-label">Detik</div>
+                        </div>
+                    </div>
+                    <div class="countdown-message" id="countdownMessage"></div>
+                </div>
+                
+                <div class="family-info" data-aos="fade-up" data-aos-delay="600">
+                    <div class="family-section">
+                        <h4>Keluarga Mempelai Pria</h4>
+                        <p>Bapak Budi & Ibu Siti Wijaya</p>
+                        <p>Beserta seluruh keluarga besar</p>
+                    </div>
+                    <div class="family-divider">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="family-section">
+                        <h4>Keluarga Mempelai Wanita</h4>
+                        <p>Bapak Agus & Ibu Rini Lestari</p>
+                        <p>Beserta seluruh keluarga besar</p>
+                    </div>
+                </div>
+                
+                <div class="contact-info" data-aos="fade-up" data-aos-delay="800">
+                    <h4>Kontak Keluarga</h4>
+                    <div class="contact-options">
+                        <a href="tel:+6281234567890" class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>0812-3456-7890 (Andi)</span>
+                        </a>
+                        <a href="tel:+6281345678901" class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>0813-4567-8901 (Sari)</span>
+                        </a>
+                        <a href="mailto:andi.sari@wedding.com" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>andi.sari@wedding.com</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="social-share" data-aos="fade-up" data-aos-delay="1000">
+                    <h4>Bagikan Kebahagiaan</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" title="Share on WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Share on Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Copy Link">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom" data-aos="fade-up" data-aos-delay="1200">
+                    <p class="copyright">
+                        © 2024 Undangan Pernikahan Andi & Sari. 
+                        Made with <i class="fas fa-heart heart-beat"></i> for our special day.
+                    </p>
+                    <p class="footer-note">
+                        <i class="fas fa-pray"></i>
+                        Semoga Allah SWT meridhoi pernikahan kami dan memberikan keberkahan dalam setiap langkah kehidupan kami.
+                        <i class="fas fa-pray"></i>
+                    </p>
+                </div>
+                
+                <button class="back-to-top" id="backToTop" data-aos="fade-up" data-aos-delay="1400">
+                    <i class="fas fa-chevron-up"></i>
+                    <span>Kembali ke Atas</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- RSVP Modal -->
+    <div class="rsvp-modal" id="rsvpModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="modal-title">Konfirmasi Kehadiran</h3>
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label for="guestName"><i class="fas fa-user"></i> Nama Lengkap</label>
+                    <input type="text" id="guestName" required placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label for="guestPhone"><i class="fas fa-phone"></i> Nomor WhatsApp</label>
+                    <input type="tel" id="guestPhone" required placeholder="0812-3456-7890">
+                </div>
+                <div class="form-group">
+                    <label for="guestCount"><i class="fas fa-users"></i> Jumlah Orang</label>
+                    <select id="guestCount" required>
+                        <option value="">Pilih jumlah</option>
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                        <option value="3">3 Orang</option>
+                        <option value="4">4 Orang</option>
+                        <option value="5">5 Orang atau lebih</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-check"></i> Kehadiran di Acara</label>
+                    <div class="event-checkboxes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="events" value="akad">
+                            <span class="checkmark"></span>
+                            Akad Nikah
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="events" value="resepsi">
+                            <span class="checkmark"></span>
+                            Resepsi
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="events" value="syukuran">
+                            <span class="checkmark"></span>
+                            Syukuran
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="guestMessage"><i class="fas fa-comment"></i> Ucapan & Doa</label>
+                    <textarea id="guestMessage" rows="3" placeholder="Tuliskan ucapan dan doa untuk mempelai..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Kirim Konfirmasi</span>
+                </button>
+            </form>
+            <div class="modal-note">
+                <i class="fas fa-info-circle"></i>
+                <p>Konfirmasi juga dapat dikirim via WhatsApp ke 0812-3456-7890</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gift Modal -->
+    <div class="gift-modal" id="giftModal">
+        <div class="modal-content">
+            <button class="modal-close" id="giftModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="modal-title"><i class="fas fa-gift"></i> Kirim Hadiah</h3>
+            <div class="gift-options">
+                <div class="gift-option">
+                    <h4><i class="fas fa-money-bill-wave"></i> Amplop Digital</h4>
+                    <div class="bank-accounts">
+                        <div class="bank-account">
+                            <strong>BCA</strong>
+                            <p>123-456-7890</p>
+                            <p>a/n Andi Wijaya</p>
+                            <button class="copy-btn" data-account="BCA 123-456-7890">
+                                <i class="fas fa-copy"></i> Salin
+                            </button>
+                        </div>
+                        <div class="bank-account">
+                            <strong>Mandiri</strong>
+                            <p>098-765-4321</p>
+                            <p>a/n Sari Lestari</p>
+                            <button class="copy-btn" data-account="Mandiri 098-765-4321">
+                                <i class="fas fa-copy"></i> Salin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="gift-option">
+                    <h4><i class="fas fa-box"></i> Kirim Hadiah Fisik</h4>
+                    <p class="shipping-address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>Alamat Pengiriman:</strong><br>
+                        Jl. Melati No. 789, Jakarta<br>
+                        Kontak: 0813-4567-8901 (Sari)
+                    </p>
+                </div>
+            </div>
+            <div class="gift-note">
+                <i class="fas fa-heart"></i>
+                <p>Kehadiran dan doa Anda adalah hadiah terindah bagi kami.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/EasePack.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/aos.js"></script>
+    <script src="js/svg-animations.js"></script>
+    <script src="js/gsap-animations.js"></script>
+    <script src="js/background-loader.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
